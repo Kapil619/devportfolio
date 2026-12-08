@@ -31,14 +31,14 @@ const MobileNav = () => {
   return (
     <>
       <motion.div
-        className="fixed top-0  h-[3rem] w-full rounded-none border border-white border-opacity-40 bg-white bg-opacity-20 shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem]  dark:bg-gray-950 dark:border-black/40 dark:bg-opacity-75 sm:hidden"
+        className="fixed top-0 left-0 right-0 h-[3.25rem] w-full rounded-none border-b border-white/40 bg-white/80 shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem] dark:bg-gray-950/80 dark:border-black/40 sm:hidden"
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 50, damping: 14 }}
       ></motion.div>
 
       <motion.nav
-        className="sm:hidden fixed  top-[0.15rem] h-12 flex  justify-between w-full px-4 items-center"
+        className="sm:hidden fixed top-0 left-0 right-0 h-[3.25rem] flex justify-between w-full px-4 items-center"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ type: "spring", stiffness: 50, damping: 14 }}
@@ -53,10 +53,13 @@ const MobileNav = () => {
         </h1>
 
         <button
-          className={`text-2xl mb-3 px-3  flex `}
+          type="button"
+          aria-label="Toggle navigation menu"
+          className="flex items-center justify-center p-1"
           onClick={handleMobileMenuToggle}
         >
           <Hamburger
+            size={22}
             rounded
             toggled={isMobileMenuOpen}
             toggle={setMobileMenuOpen}
@@ -65,29 +68,26 @@ const MobileNav = () => {
       </motion.nav>
 
       {isMobileMenuOpen && (
-        <div className="sm:hidden fixed top-12 w-full bg-white shadow-lg bg-opacity-80 backdrop-blur-[0.5rem] dark:bg-gray-900">
-          <ul className="flex flex-col items-center justify-center gap-y-1 text-[0.9rem] font-medium text-gray-900 py-3">
+        <div className="sm:hidden fixed top-[3.25rem] left-0 right-0 w-full bg-white/95 shadow-lg backdrop-blur-[0.5rem] dark:bg-gray-900/95 border-b border-black/5 dark:border-white/10">
+          <ul className="flex flex-col items-center justify-center gap-y-1 text-[0.95rem] font-medium text-gray-700 dark:text-gray-300 py-3">
             {links.map((link) => (
               <motion.li
                 key={link.hash}
-                initial={{ y: -100, opacity: 0 }}
+                initial={{ y: -10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
               >
                 <Link
                   className={clsx(
-                    "block px-4 py-3 transition dark:text-gray-500 dark:hover:text-gray-300",
+                    "block px-4 py-2.5 transition hover:text-gray-950 dark:hover:text-white",
                     {
-                      "text-gray-950 dark:text-gray-200":
-                        activeSection === link.name,
-                      "text-red-500 dark:text-white":
+                      "text-amber-600 dark:text-amber-400 font-semibold":
                         activeSection === link.name,
                     }
                   )}
                   href={link.hash}
                   onClick={() => {
-                    setMobileMenuOpen(false); // Close the mobile menu on click
+                    setMobileMenuOpen(false);
                     setActiveSection(link.name);
-
                     setTimeOfLastClick(Date.now());
                   }}
                 >

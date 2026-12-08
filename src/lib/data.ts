@@ -1,15 +1,16 @@
 import React from "react";
+import type { StaticImageData } from "next/image";
 import { LuGraduationCap } from "react-icons/lu";
 import eshwayImg from '/public/eshway.jpg';
 import Fluttergram from '/public/fluttergram.png';
 import gamesdomImg from '/public/Gamesdom.png';
 import TrackerImg from '/public/issue-tracker.png';
 import PestRobot from '/public/pestrobot.png';
-import SeleniumBot from '/public/seleniumbot.png';
 import SmartPlug from '/public/smartplug.jpg';
 import PaperAsh from '/public/paperash.png';
 import Scheduled from '/public/scheduled.png';
 import NParks from '/public/near.png';
+import InfoTikImg from '/public/infotik.png';
 
 
 
@@ -21,6 +22,10 @@ export const links = [
     {
         name: "About",
         hash: "#about",
+    },
+    {
+        name: "Work",
+        hash: "#work",
     },
     {
         name: "Experience",
@@ -45,212 +50,194 @@ export const links = [
 ] as const;
 
 export const educationData = [
-
     {
-        title: "Bachelor's Degree",
-        location: "PESMCOE, Pune",
+        title: "B.E. in Electronics & Computer Engineering",
+        location: "Savitribai Phule Pune University (PESMCOE, Pune)",
         description:
-            "I'm pursuing my bachelors degree in Electronics & Computer Engineering specialization in Data Science at PESMCOE Pune.",
+            "Graduated with a CGPA of 8.7/10, specializing in Data Science.",
         icon: React.createElement(LuGraduationCap),
         date: "2021 - 2025",
     },
-    {
-        title: "HSC",
-        location: "High School, Pune, India",
-        description:
-            "Completed my high school education at Pune University with 95%.",
-        icon: React.createElement(LuGraduationCap),
-        date: "2019 - 2021",
-    },
-    {
-        title: "SSC",
-        location: "SSGMES, Shegaon",
-        description:
-            "Completed my schooling at SSGM School Shegaon and passed SSC with 90%.",
-        icon: React.createElement(LuGraduationCap),
-        date: "2009-2019",
-    },
 ] as const;
 
-export const projectsData = [
+export type ProjectItem = {
+    title: string;
+    description: string;
+    tags: string[];
+    imageUrl: StaticImageData;
+    githubLink: string;
+    deploymentLink?: string;
+    category: "Web" | "Mobile";
+};
+
+export const projectsData: ProjectItem[] = [
     {
         title: "Pest Identification",
         description: "A React Native app controlling a Raspberry Pi robot for real-time pest detection using a YOLOv8 model deployed on AWS.",
         tags: ["React Native", "YOLOv8", "AWS", "Raspberry Pi", "Flask"],
         imageUrl: PestRobot,
         githubLink: "https://github.com/Kapil619/PestDetection",
-        deploymentLink: "https://github.com/Kapil619/PestDetection",
         category: "Mobile",
-    },
-    {
-        title: "EnergyIQ- Smart Plug",
-        description: "A cross-platform React Native app to monitor and control a custom-built ESP32 smart plug, featuring real-time data sync with Firebase.",
-        tags: ["React Native", "IoT", "ESP32", "Firebase", "Expo"],
-        imageUrl: SmartPlug,
-        githubLink: "https://github.com/Kapil619/SmartPlug",
-        deploymentLink: "https://github.com/Kapil619/SmartPlug",
-        category: "Mobile",
-    },
-    {
-        title: "GamesDom",
-        description:
-            "Created this React web app where users can search for games and see details about them. It uses the RAWG API.",
-        tags: ["React", "Typescript", "ChakraUI", "Tailwind",],
-        imageUrl: gamesdomImg,
-        githubLink: "https://github.com/Kapil619/GamesDom",
-        deploymentLink: "https://games-dom.vercel.app/",
-        category: "Web",
-
     },
     {
         title: "Issue-Tracker",
         description:
-            "Built a Nextjs Web app with SQL Database. Users can create ,update and delete issues faced by them. Can assign issues to other users & more.",
-        tags: ["Next.js", "Typescript", "SQL", "Tailwind", "Prisma"],
+            "A Next.js web app backed by SQL and Prisma where users can create, update, delete, and assign issues across a team.",
+        tags: ["Next.js", "TypeScript", "SQL", "Tailwind", "Prisma"],
         imageUrl: TrackerImg,
         githubLink: "https://github.com/Kapil619/Issue-Tracker",
         deploymentLink: "https://issue-tracker-kapil619.vercel.app/",
         category: "Web",
     },
     {
-        title: "FlutterGram",
+        title: "GamesDom",
         description:
-            "FlutterGram is an Instagram clone built with Flutter. It has has multiple features like Posting, LiveFeed ,Likes/Comments,Explore-Section, Profile-Section.",
-        tags: ["Flutter", "Firebase", "Dart", "Provider"],
-        imageUrl: Fluttergram,
-        githubLink: "https://github.com/Kapil619/FlutterGram",
-        deploymentLink: "https://github.com/Kapil619/FlutterGram",
+            "A React and TypeScript web app for searching games and browsing detailed metadata powered by the RAWG API.",
+        tags: ["React", "TypeScript", "ChakraUI", "Tailwind"],
+        imageUrl: gamesdomImg,
+        githubLink: "https://github.com/Kapil619/GamesDom",
+        deploymentLink: "https://games-dom.vercel.app/",
+        category: "Web",
+    },
+    {
+        title: "EnergyIQ - Smart Plug",
+        description: "A cross-platform React Native app to monitor and control a custom-built ESP32 smart plug, featuring real-time data sync with Firebase.",
+        tags: ["React Native", "IoT", "ESP32", "Firebase", "Expo"],
+        imageUrl: SmartPlug,
+        githubLink: "https://github.com/Kapil619/SmartPlug",
         category: "Mobile",
     },
     {
-        title: "Selenium-Bot",
+        title: "FlutterGram",
         description:
-            "It is an automated command line application created in Python + Selenium to get the best hotels of any area with their details from the www.booking.com website.",
-        tags: ["Selenium", "Python", "Webdriver"],
-        imageUrl: SeleniumBot,
-        githubLink: "https://github.com/Kapil619/SeleniumBot",
-        deploymentLink: "https://github.com/Kapil619/SeleniumBot",
-        category: "Web",
+            "An Instagram clone built with Flutter and Firebase featuring posting, a live feed, likes, comments, an explore feed, and user profiles.",
+        tags: ["Flutter", "Firebase", "Dart", "Provider"],
+        imageUrl: Fluttergram,
+        githubLink: "https://github.com/Kapil619/FlutterGram",
+        category: "Mobile",
     },
-
-] as const;
+];
 
 export const skillsData = [
-    { name: "HTML", src: "skill-icons:html" },
-    { name: "CSS", src: "skill-icons:css" },
-    { name: "JavaScript", src: "skill-icons:javascript" },
     { name: "TypeScript", src: "logos:typescript-icon" },
-    { name: "React", src: "logos:react" },
+    { name: "JavaScript", src: "skill-icons:javascript" },
+    { name: "React & React Native", src: "logos:react" },
+    { name: "Expo", src: "logos:expo-icon" },
     { name: "Next.js", src: "devicon:nextjs" },
-    { name: "Flutter", src: "logos:flutter" },
-    { name: "Selenium", src: "logos:selenium" },
-    { name: "Django", src: "vscode-icons:file-type-django" },
-    { name: "MongoDB", src: "logos:mongodb-icon" },
-    { name: "SQL", src: "vscode-icons:file-type-sql" },
-    { name: "Firebase", src: "logos:firebase" },
-    { name: "C++", src: "vscode-icons:file-type-cpp3" },
+    { name: "Flutter", src: "devicon:flutter" },
+    { name: "Dart", src: "logos:dart" },
+    { name: "Electron", src: "logos:electron" },
+    { name: "Redux", src: "logos:redux" },
+    { name: "Node.js", src: "logos:nodejs-icon" },
     { name: "Python", src: "logos:python" },
     { name: "Java", src: "logos:java" },
-    { name: "Dart", src: "logos:dart" },
-    { name: "Node.js", src: "logos:nodejs-icon" },
-    { name: "Git", src: "devicon:git" },
-    { name: "Tailwind", src: "devicon:tailwindcss" },
+    { name: "C++", src: "vscode-icons:file-type-cpp3" },
+    { name: "Supabase", src: "logos:supabase-icon" },
+    { name: "PostgreSQL", src: "logos:postgresql" },
+    { name: "Firebase", src: "devicon:firebase" },
     { name: "AWS", src: "skill-icons:aws-dark" },
-
+    { name: "MongoDB", src: "logos:mongodb-icon" },
+    { name: "SQLite", src: "simple-icons:sqlite" },
+    { name: "Docker", src: "logos:docker-icon" },
+    { name: "Git", src: "devicon:git" },
 ] as const;
 
-export const experienceData = [
+export type ExperienceItem = {
+    title: string;
+    company: string;
+    description: string[];
+    imageUrl?: StaticImageData | string;
+    logoFallbackText?: string;
+    dateStarted: string;
+    dateEnded: string;
+    isEarlier?: boolean;
+};
+
+export const experienceData: ExperienceItem[] = [
     {
-        title: 'React Native Engineer',
+        title: 'Software Engineer',
         company: 'Hipster Inc',
-        description: [" Developed and maintained production-level React Native applications used by 10k+ users across Android and iOS.",
-            "Built map-based features using Mapbox with real-time tracking, background geolocation, and AR/VR visualization",
-            "Manage the full application lifecycle, from development in Bitbucket to final release on the App Store and Google Play Store",
-            "Contributed to a ReactJS web platform, including development of an interactive PDF/ePub reader module"],
+        description: [
+            "Built and maintained production React Native applications serving 10K+ users across Android and iOS, managing releases on the App Store and Google Play.",
+            "Built a React-based PDF and EPUB reading platform from scratch with viewport-scoped DOM rendering (3,000+ pages), synthetic pagination, and AI summary and translation features.",
+            "Built a companion cross-platform mobile reading application from scratch in Flutter.",
+            "Took over as solo native Java Android developer on a production mobile app, driving the Android release alongside the iOS (Swift) team.",
+        ],
         imageUrl: "https://mir-s3-cdn-cf.behance.net/user/230/6a0bc2392750827.5ffd3e26d1787.png",
-        skills: ["logos:python", "logos:dart", "logos:firebase", "logos:aws", 'logos:selenium'],
         dateStarted: "July 2025",
         dateEnded: "Present",
     },
     {
-        title: 'SDE Intern',
+        title: 'SDE',
         company: 'SaffronAI',
-        description: ["Developed and deployed a cross-platform React Native application using TypeScript, successfully launching on both Android and iOS platforms with Firebase and AWS for the backend services",
-            "Leveraged AWS services,including Lambda for serverless workflows, and DynamoDB for user data management",
-            "Designed and deployed push notifications with AWS SNS and SQS, enhancing user engagement.",
-            "Automated infrastructure deployment using AWS CDK streamlining cloud resource management.",
-            "Conducted performance testing, debugged EAS builds, and optimized the app for production usage."],
-        imageUrl: "https://www.saffronai.in/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FLogo.c61962eb.png&w=96&q=75",
-        skills: ["logos:python", "logos:dart", "logos:firebase", "logos:aws", 'logos:selenium'],
+        description: [
+            "Led development of a cross-platform React Native application serving 500+ concurrent users on Android and iOS.",
+            "Built serverless backend infrastructure using AWS Lambda, API Gateway, DynamoDB, SNS, SQS, and AWS CDK.",
+            "Integrated Firebase Authentication, Firestore, and push notifications via AWS SNS, FCM, and APNs.",
+            "Debugged EAS builds, ran performance testing, and optimized the app for production usage.",
+        ],
+        logoFallbackText: "SA",
         dateStarted: "Aug 2024",
         dateEnded: "Apr 2025",
     },
     {
         title: 'Development Lead',
         company: 'InfoTik',
-        description: [" Led the development and deployment of a social media app using React Native and Firebase.",
-            " Implemented key features like Google Authentication, a commenting system, and a full UI revamp.",
-            " Streamlined development processes by configuring Play Console and optimizing the EAS build pipeline.", "Resolved critical bugs, including video playback issues, improving app performance and user satisfaction"],
-        imageUrl: "https://nacue.com/images/tlpteam/l_team_278.jpg",
-        skills: ["logos:python", "logos:dart", "logos:firebase", "logos:aws", 'logos:selenium'],
+        description: [
+            "Led the development and deployment of a social media app using React Native and Firebase.",
+            "Implemented Google Authentication, a commenting system, and a full UI revamp.",
+            "Configured Google Play Console, optimized the EAS build pipeline, and resolved critical video playback issues.",
+        ],
+        imageUrl: InfoTikImg,
         dateStarted: "June 2024",
         dateEnded: "Aug 2024",
+        isEarlier: true,
     },
     {
         title: 'Mobile Application Developer Intern',
         company: 'ESHWAY',
-        description: ["As a Mobile Application Developer at ESHWAY, I successfully optimized and deployed Python scripts utilizing Selenium, BeautifulSoup4, Chrome-driver.",
-            "These scripts efficiently scraped data from various websites, storing it in Firebase databases & were successfully deployed on AWS lambda with Docker and ECR.",
-            " On the frontend, I undertook the task of revamping an existing Flutter project, resolving compatibility issues, and upgrading dependencies.",
-            " I implemented critical features, including Google sign-in and mobile number authentication while debugging and enhancing overall application functionality.",],
+        description: [
+            "Built and deployed Python scraping pipelines with Selenium and BeautifulSoup4, storing data in Firebase via AWS Lambda, Docker, and ECR.",
+            "Revamped an existing Flutter project, resolved dependency compatibility issues, and implemented Google Sign-In and phone authentication.",
+        ],
         imageUrl: eshwayImg,
-        skills: ["logos:python", "logos:dart", "logos:firebase", "logos:aws", 'logos:selenium'],
         dateStarted: "December 2023",
         dateEnded: "January 2024",
+        isEarlier: true,
     },
-
-
-
-]
+];
 
 // Add this new array to your data.ts file
 
 // Add this new array to your data.ts file
 
-export const featuredWorkData = [
-    {
-        title: "NParks – Explore A Route",
-        tagline: "Smart Wayfinding & Park Navigation App",
-        logoUrl: NParks,
-        description: "A location-based wayfinding mobile application developed for NParks that enables users to discover routes, navigate parks, and explore community spaces with real-time routing and transport mode support.",
-        features: [
-            "Multi-mode routing (Walk, Cycle, Public Transport, Drive).",
-            "Interactive map-based location selection & route discovery.",
-            "AR Camera for feature for interactive Map activites.",
-            "Secure authentication, Map Trails & Gamification mechanics.",
-            "Scalable code to withstand 10k+ users with efficient state management and optimized API calls.",
-        ],
-        tech: [
-            { name: "React Native", icon: "logos:react" },
-            { name: "TypeScript", icon: "logos:typescript-icon" },
-            { name: "OneMap API", icon: "simple-icons:mapbox" },
-            { name: "Redux / Context API", icon: "logos:redux" },
-            { name: "Expo", icon: "logos:expo-icon" }
-        ],
-        appStoreUrl: "https://apps.apple.com/us/app/nparks-explore-a-route-near/id6444256702",
-        playStoreUrl: "https://play.google.com/store/apps/details?id=com.nparks.near"
-    },
+export type FeaturedWorkItem = {
+    title: string;
+    tagline: string;
+    logoUrl?: StaticImageData | string;
+    logoIcon?: string;
+    logoFallbackText?: string;
+    description: string;
+    features: string[];
+    tech: { name: string; icon: string }[];
+    appStoreUrl?: string | null;
+    playStoreUrl?: string | null;
+    webUrl?: string | null;
+    archivedStores?: ("appStore" | "playStore")[];
+    isArchived?: boolean;
+};
+
+export const featuredWorkData: FeaturedWorkItem[] = [
     {
         title: "Scheduled",
-        tagline: "Personal Assistant & Organizer App",
+        tagline: "AI Productivity & Scheduling Platform",
         logoUrl: Scheduled,
-        description: "A Productivity app that lets users manage tasks, schedules, and structured tables using natural language commands. Designed for speed, privacy, and scalable architecture.",
+        description: "An AI-powered productivity platform for managing tasks, schedules, and structured data through natural language commands and real-time collaboration.",
         features: [
-            "Natural language command parsing for table & task management.",
-            "Dynamic table system to store your data.",
-            "Google Calendar Integration to sync events and reminders.",
-            "Quantitative data management with custom table schemas.",
-            "Calorie tracking, Currency Conversion and more.",
+            "OpenAI-powered workflows and natural language parsing for tasks and custom tables.",
+            "Two-way Google Calendar integration for syncing events and reminders.",
+            "Real-time collaboration, push notifications, and offline synchronization.",
+            "Supabase backend with authentication, feature flag rollouts, and image parsing.",
         ],
         tech: [
             { name: "React Native", icon: "logos:react" },
@@ -258,20 +245,80 @@ export const featuredWorkData = [
             { name: "TypeScript", icon: "logos:typescript-icon" },
             { name: "Supabase", icon: "logos:supabase-icon" },
             { name: "PostgreSQL", icon: "logos:postgresql" },
+            { name: "OpenAI", icon: "simple-icons:openai" },
         ],
         appStoreUrl: "https://apps.apple.com/us/app/scheduled-organize-your-life/id6756072904",
-        playStoreUrl: "https://play.google.com/store/apps/details?id=com.scheduled.scheduled"
+        playStoreUrl: "https://play.google.com/store/apps/details?id=com.scheduled.scheduled",
+    },
+    {
+        title: "Interactive PDF & EPUB Reading Platform",
+        tagline: "Digital Library & AI Reader (Hipster Inc)",
+        logoIcon: "mdi:book-open-page-variant-outline",
+        description: "Built a production React reading platform for PDF and EPUB content from scratch, along with a companion cross-platform mobile reader in Flutter.",
+        features: [
+            "Viewport-scoped DOM rendering engine engineered to scale smoothly past 3,000+ pages.",
+            "Synthetic pagination and text-annotation engine mapping unstructured data to document coordinates.",
+            "Multilingual UI with AI summary, translation, and AI citation generation.",
+            "Companion cross-platform mobile reading application built from scratch in Flutter.",
+        ],
+        tech: [
+            { name: "React", icon: "logos:react" },
+            { name: "TypeScript", icon: "logos:typescript-icon" },
+            { name: "Flutter", icon: "devicon:flutter" },
+            { name: "Dart", icon: "logos:dart" },
+        ],
+    },
+    {
+        title: "InfoTik",
+        tagline: "Social Media Application",
+        logoUrl: InfoTikImg,
+        description: "A mobile app for a UK startup enabling users to share videos and photos, comment on posts, and interact with the community.",
+        features: [
+            "User authentication, video live feed, and real-time commenting.",
+            "Personalized content recommendation feed.",
+            "Real-time data sync with Firebase and Redux state management.",
+        ],
+        tech: [
+            { name: "React Native", icon: "logos:react" },
+            { name: "JavaScript", icon: "simple-icons:javascript" },
+            { name: "Firebase", icon: "simple-icons:firebase" },
+            { name: "Expo", icon: "logos:expo-icon" },
+            { name: "Redux", icon: "logos:redux" },
+        ],
+        playStoreUrl: "https://play.google.com/store/apps/details?id=com.zeeshan_raza.infotik&hl=en_IN",
+        archivedStores: ["appStore"],
+    },
+    {
+        title: "NParks – Explore A Route",
+        tagline: "Smart Wayfinding & Park Navigation App",
+        logoUrl: NParks,
+        description: "A location-based wayfinding mobile application developed for NParks that enables users to discover routes, navigate parks, and explore community spaces with real-time routing.",
+        features: [
+            "Multi-mode routing across Walk, Cycle, Public Transport, and Drive.",
+            "Interactive Mapbox and OneMap route discovery with background geolocation.",
+            "AR camera view for interactive map activities and route trails.",
+            "Built to support 10K+ users with optimized state management and API caching.",
+        ],
+        tech: [
+            { name: "React Native", icon: "logos:react" },
+            { name: "TypeScript", icon: "logos:typescript-icon" },
+            { name: "OneMap API", icon: "simple-icons:mapbox" },
+            { name: "Redux / Context API", icon: "logos:redux" },
+            { name: "Expo", icon: "logos:expo-icon" },
+        ],
+        archivedStores: ["appStore", "playStore"],
+        isArchived: true,
     },
     {
         title: "PaperAsh",
         tagline: "Private AI Journaling Companion",
         logoUrl: PaperAsh,
-        description: "A secure, cross-platform journaling app that uses AI to help users reflect and grow. Features local-first data sync, rich text editing, and in-app subscriptions.",
+        description: "A cross-platform AI journaling app built with local-first storage, secure social authentication, and in-app subscription monetization.",
         features: [
-            "AI-powered chat & content beautification.",
-            "Symbolic 'Burn' feature for emotional release.",
-            "Premium subscriptions with RevenueCat.",
-            "Offline support with local SQLite database.",
+            "AI-powered journal reflection and multi-turn contextual chat per journal.",
+            "Apple Sign-In and Google Sign-In authentication with secure token storage.",
+            "Subscription flows via RevenueCat with entitlement gating and cross-device sync.",
+            "Offline-first SQLite storage with background sync to Supabase.",
         ],
         tech: [
             { name: "React Native", icon: "logos:react" },
@@ -281,53 +328,31 @@ export const featuredWorkData = [
             { name: "SQLite", icon: "simple-icons:sqlite" },
             { name: "PostHog", icon: "simple-icons:posthog" },
         ],
-        appStoreUrl: "https://apps.apple.com/us/app/paperash/6748613722",
-        playStoreUrl: ""
+        archivedStores: ["appStore"],
+        isArchived: true,
     },
     {
         title: "SaffronAI",
         tagline: "AI-Powered Investment Analyzer",
-        logoUrl: "https://www.saffronai.in/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FLogo.c61962eb.png&w=96&q=75",
-        description: "A cross-platform app providing users with their portfolio analytics,financial scores and personalized wealth management tools.",
+        logoFallbackText: "SA",
+        description: "A cross-platform wealth management app serving 500+ concurrent users with portfolio analytics, financial scores, and real-time notifications.",
         features: [
-            "Investment tracking through custom-built charts and metrics.",
-            "Real-time updates and reminders via AWS SNS + FCM/APNs integration.",
-            "User login flows with Firebase OTP and custom API-based verification.",
-            "Deep linking and push notifications.",
+            "Investment tracking through custom-built charts and portfolio metrics.",
+            "Serverless backend built with AWS Lambda, API Gateway, and DynamoDB.",
+            "Real-time alerts via AWS SNS, SQS, FCM, and APNs.",
+            "Firebase OTP and custom API verification with deep linking.",
         ],
         tech: [
             { name: "React Native", icon: "logos:react" },
             { name: "TypeScript", icon: "logos:typescript-icon" },
             { name: "Expo", icon: "logos:expo-icon" },
             { name: "AWS CloudWatch", icon: "logos:aws-cloudwatch" },
-            { name: "AWS ", icon: "logos:aws" },
-
+            { name: "AWS", icon: "logos:aws" },
         ],
-        appStoreUrl: "https://apps.apple.com/us/app/saffronai/id6741477526",
-        playStoreUrl: "https://play.google.com/store/apps/details?id=com.saffronai.saffronai",
+        archivedStores: ["appStore", "playStore"],
+        isArchived: true,
     },
-    {
-        title: "InfoTik",
-        tagline: "Social Media Application",
-        logoUrl: "https://nacue.com/images/tlpteam/l_team_278.jpg",
-        description: "A mobile app for a UK based startup, InfoTik, that allows users to share videos and photos, comment on posts, and interact with community.",
-        features: [
-            "Core features like user auth, video live feed, and commenting.",
-            "Recommendation system for personalized content.",
-            "Realtime data sync with Firebase.",
-            "Redux for state management.",
-        ],
-        tech: [
-            { name: "React Native", icon: "logos:react" },
-            { name: "Javascript", icon: "simple-icons:javascript" },
-            { name: "Firebase", icon: "simple-icons:firebase" },
-            { name: "Expo", icon: "logos:expo-icon" },
-            { name: "Redux", icon: "logos:redux" },
-        ],
-        appStoreUrl: null,
-        playStoreUrl: "https://play.google.com/store/search?q=infotik&c=apps&hl=en_IN",
-    },
-] as const;
+];
 
 
 

@@ -1,10 +1,9 @@
-import Image from "next/image";
-import React from "react";
-import { experienceData } from "@/lib/data";
+import { ExperienceItem } from "@/lib/data";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 type ExperienceCardProps = {
-  experience: (typeof experienceData)[number];
+  experience: ExperienceItem;
   index: number;
 };
 
@@ -64,22 +63,41 @@ const ExperienceCard = ({ experience, index }: ExperienceCardProps) => {
   );
 };
 
-// Card component specifically styled for Desktop Timeline
-const DesktopCard = ({
+const CompanyAvatar = ({
   experience,
+  size,
 }: {
-  experience: (typeof experienceData)[number];
-}) => (
-  <article className="p-6 rounded-lg shadow-lg bg-gray-100 dark:bg-white/10">
-    <div className="flex items-center gap-4">
+  experience: ExperienceItem;
+  size: number;
+}) => {
+  if (experience.imageUrl) {
+    return (
       <Image
         src={experience.imageUrl}
         alt={`${experience.company} logo`}
-        width={40}
-        height={40}
-        className="rounded-full bg-white object-contain"
+        width={size}
+        height={size}
+        className="rounded-full bg-white object-contain flex-shrink-0"
       />
-      <div>
+    );
+  }
+
+  return (
+    <div
+      style={{ width: size, height: size }}
+      className="rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white font-bold text-sm flex items-center justify-center flex-shrink-0 shadow-sm"
+    >
+      {experience.logoFallbackText || experience.company.slice(0, 2)}
+    </div>
+  );
+};
+
+// Card component specifically styled for Desktop Timeline
+const DesktopCard = ({ experience }: { experience: ExperienceItem }) => (
+  <article className="p-6 rounded-lg shadow-lg bg-gray-100 dark:bg-white/10">
+    <div className="flex items-center gap-4">
+      <CompanyAvatar experience={experience} size={40} />
+      <div className="min-w-0">
         <h3 className="text-xl font-bold">{experience.title}</h3>
         <p className="text-gray-600 dark:text-white/70">{experience.company}</p>
       </div>
@@ -96,29 +114,19 @@ const DesktopCard = ({
 );
 
 // Card component styled for Mobile Stacked List
-const MobileCard = ({
-  experience,
-}: {
-  experience: (typeof experienceData)[number];
-}) => (
-  <div className="p-6 rounded-lg shadow-lg bg-gray-100 dark:bg-white/10">
+const MobileCard = ({ experience }: { experience: ExperienceItem }) => (
+  <div className="p-5 rounded-lg shadow-lg bg-gray-100 dark:bg-white/10">
     <div className="flex items-center gap-4 mb-3">
-      <Image
-        src={experience.imageUrl}
-        alt={`${experience.company} logo`}
-        width={48}
-        height={48}
-        className="rounded-full bg-white object-contain"
-      />
-      <div>
-        <h3 className="text-xl font-bold">{experience.title}</h3>
+      <CompanyAvatar experience={experience} size={44} />
+      <div className="min-w-0">
+        <h3 className="text-lg font-bold">{experience.title}</h3>
         <p className="text-gray-600 dark:text-white/70">{experience.company}</p>
       </div>
     </div>
-    <p className="text-sm font-semibold uppercase text-gray-500 dark:text-white/60 my-3">
+    <p className="text-xs font-semibold uppercase text-gray-500 dark:text-white/60 my-3">
       {experience.dateStarted} - {experience.dateEnded}
     </p>
-    <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-white/80">
+    <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700 dark:text-white/80">
       {experience.description.map((point, i) => (
         <li key={i}>{point}</li>
       ))}

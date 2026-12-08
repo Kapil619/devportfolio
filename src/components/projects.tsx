@@ -35,11 +35,11 @@ export default function Projects() {
     <section
       ref={ref}
       id="projects"
-      className="scroll-mt-28 mb-28 flex flex-col items-center"
+      className="w-full max-w-[42rem] scroll-mt-28 mb-28 flex flex-col items-center"
     >
       <SectionHeading text="My Projects"></SectionHeading>
 
-      <div className="flex flex-row justify-center items-center gap-4 my-8">
+      <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-4 my-8">
         <button
           className={`filter-btn ${filter === "All" ? "active" : ""}`}
           onClick={() => handleFilterChange("All")}
@@ -60,7 +60,7 @@ export default function Projects() {
         </button>
       </div>
 
-      <div className="flex flex-col items-center">
+      <div className="w-full flex flex-col items-center">
         {filteredProjects.slice(0, projectsToShow).map((project) => (
           <motion.div
             key={project.title}

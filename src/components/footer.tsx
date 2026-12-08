@@ -15,7 +15,12 @@ const Footer = () => {
           &copy; {new Date().getFullYear()} Kapil. All Rights reserved.
         </small>
         <div className=" flex flex-row justify-center gap-2 ">
-          <Link target="_blank" href={"https://github.com/Kapil619"}>
+          <Link
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            href={"https://github.com/Kapil619"}
+          >
             <Icon
               className="cursor-pointer hover:text-blue-500"
               width={25}
@@ -25,7 +30,9 @@ const Footer = () => {
           </Link>
           <Link
             target="_blank"
-            href={" https://www.linkedin.com/in/kapil-badokar/"}
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            href={"https://www.linkedin.com/in/kapilbadokar/"}
           >
             <Icon
               className="cursor-pointer hover:text-blue-500"
@@ -34,7 +41,12 @@ const Footer = () => {
               icon={"mingcute:linkedin-line"}
             />
           </Link>
-          <Link target="_blank" href={"https://www.instagram.com/_kapil619/"}>
+          <Link
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            href={"https://www.instagram.com/_kapil619/"}
+          >
             <Icon
               className="cursor-pointer hover:text-blue-500"
               width={25}
@@ -42,7 +54,12 @@ const Footer = () => {
               icon={"fa-brands:instagram"}
             />
           </Link>
-          <Link target="_blank" href={"https://twitter.com/kapil_badokar"}>
+          <Link
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X / Twitter"
+            href={"https://twitter.com/kapil_badokar"}
+          >
             <Icon
               className="cursor-pointer hover:text-blue-500"
               width={25}

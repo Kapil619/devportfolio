@@ -75,9 +75,8 @@ const Intro = () => {
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 
   const roles = [
-    "React Native Engineer",
+    "Mobile Engineer",
     "Full-Stack Developer",
-    "Mobile Architect",
   ];
 
   return (
@@ -112,7 +111,7 @@ const Intro = () => {
             height={192}
             quality={95}
             priority={true}
-            alt="My Image"
+            alt="Kapil Badokar"
             className="h-24 w-24 rounded-full object-cover border-[0.35rem] border-white shadow-xl"
           />
           <motion.span
@@ -156,7 +155,8 @@ const Intro = () => {
         className="max-w-2xl mx-auto mb-10 text-lg text-gray-700 dark:text-slate-300"
         variants={itemVariants}
       >
-        Building innovative solutions with React Native, Flutter & Next.js.
+        Building reliable mobile and web applications with React Native,
+        TypeScript, Next.js, and Flutter.
       </motion.p>
 
       {/* --- REFINED ACTION GROUP --- */}
@@ -166,7 +166,7 @@ const Intro = () => {
       >
         <ActionButton
           href="#contact"
-          className="bg-gray-900 text-white hover:bg-gray-950"
+          className="w-full max-w-xs sm:w-auto bg-gray-900 text-white hover:bg-gray-950"
           onClick={() => {
             setActiveSection("Contact");
             setTimeOfLastClick(Date.now());
@@ -179,7 +179,7 @@ const Intro = () => {
         <ActionButton
           href="/CV.pdf"
           download
-          className="bg-white text-gray-800 hover:bg-gray-50 borderBlack dark:bg-white/10 dark:text-white/80 dark:hover:bg-white/20"
+          className="w-full max-w-xs sm:w-auto bg-white text-gray-800 hover:bg-gray-50 borderBlack dark:bg-white/10 dark:text-white/80 dark:hover:bg-white/20"
         >
           Resume{" "}
           <HiDownload className="opacity-70 group-hover:translate-y-0.5 transition" />

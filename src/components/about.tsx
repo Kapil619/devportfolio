@@ -11,18 +11,18 @@ const About = () => {
   const highlights = [
     {
       icon: "carbon:development",
-      title: "2+ Years",
-      subtitle: "Experience",
+      title: "10K+ Users",
+      subtitle: "Served in Production",
     },
     {
       icon: "ion:rocket-outline",
-      title: "5+",
-      subtitle: "Deployed Apps",
+      title: "7+ Apps",
+      subtitle: "Shipped to Production",
     },
     {
       icon: "bi:stack",
       title: "Full-Stack",
-      subtitle: "Web & Mobile",
+      subtitle: "Web, Mobile & AI",
     },
   ];
 
@@ -40,9 +40,9 @@ const About = () => {
       <p className="text-lg mb-10 -mt-4">
         I build{" "}
         <span className="font-bold text-amber-600 dark:text-amber-400">
-          pixel-perfect, robust applications
+          production web and mobile applications
         </span>{" "}
-        for both web and mobile platforms.
+        from architecture to release.
       </p>
 
       {/* --- HIGHLIGHT CARDS --- */}
@@ -70,13 +70,12 @@ const About = () => {
       </div>
 
       <p className="text-left sm:text-center">
-        As a recent engineering graduate, I've immersed myself in the startup
-        ecosystem, where I've honed my skills in{" "}
+        I build mobile, web, and AI-powered products for startups from early
+        design to production release. My work focuses on{" "}
         <span className="font-semibold">
-          React Native, Next.js, and Flutter
+          React Native, Next.js, TypeScript, and Flutter
         </span>
-        . My passion lies in solving complex problems and turning ideas into
-        high-quality, scalable code that makes a real impact.
+        , along with cloud backends on AWS, Firebase, and Supabase.
       </p>
     </motion.section>
   );
