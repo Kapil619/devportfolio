@@ -5,8 +5,8 @@ import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import React from "react";
-import { BsArrowRight, BsLinkedin } from "react-icons/bs";
-import { FaGithubSquare } from "react-icons/fa";
+import { Icon } from "@iconify/react";
+import { BsArrowRight } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
 
 // Animation variants for the container and its children
@@ -49,20 +49,24 @@ ActionButton.displayName = "ActionButton";
 // --- REFINED SOCIAL LINK COMPONENT ---
 const SocialLink = ({
   href,
-  icon: Icon,
+  icon,
   tooltip,
+  hoverClassName = "hover:text-blue-500 dark:hover:text-blue-400",
 }: {
   href: string;
-  icon: React.ElementType;
+  icon: string;
   tooltip: string;
+  hoverClassName?: string;
 }) => (
   <div className="relative group">
     <a
       href={href}
       target="_blank"
-      className="bg-white p-4 text-gray-700 flex items-center rounded-full shadow-md hover:shadow-lg focus:scale-110 hover:scale-110 hover:text-gray-950 active:scale-105 transition-all duration-300 borderBlack dark:bg-white/10 dark:text-white/60 dark:hover:text-white"
+      rel="noopener noreferrer"
+      aria-label={tooltip}
+      className={`bg-white p-3.5 text-gray-700 flex items-center justify-center rounded-full shadow-md hover:shadow-lg focus:scale-110 hover:scale-110 active:scale-105 transition-all duration-300 borderBlack hover:border-blue-500/40 dark:bg-white/10 dark:text-white/80 ${hoverClassName}`}
     >
-      <Icon className="h-6 w-6" />
+      <Icon icon={icon} width={24} height={24} />
     </a>
     <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 px-3 py-1 bg-gray-900 text-white text-sm rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
       {tooltip}
@@ -188,12 +192,12 @@ const Intro = () => {
         <div className="flex gap-4">
           <SocialLink
             href="https://www.linkedin.com/in/kapilbadokar/"
-            icon={BsLinkedin}
+            icon="skill-icons:linkedin"
             tooltip="LinkedIn"
           />
           <SocialLink
             href="https://github.com/Kapil619"
-            icon={FaGithubSquare}
+            icon="skill-icons:github-dark"
             tooltip="GitHub"
           />
         </div>
